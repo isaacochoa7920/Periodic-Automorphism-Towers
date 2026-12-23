@@ -40,7 +40,6 @@ Bubblewrap and unprivileged user namespaces available. The toolchain supplies
 the Comparator command.
 
 ```sh
-lake exe cache get FiniteAutomorphismCycles/CocycleBasis.lean
 lake comparator
 ```
 
