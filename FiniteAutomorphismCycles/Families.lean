@@ -1,5 +1,5 @@
 import FiniteAutomorphismCycles.Reduction
-import FiniteAutomorphismCycles.D8
+import FiniteAutomorphismCycles.D4
 
 open scoped IsMulCommutative
 
@@ -107,6 +107,6 @@ theorem Family.recognize {d : ℕ} {K : GrpCat.{u}} (h : Family G d K) :
     have ht : (postAction : MulAut D →* MulAut (Group.Abelianization K →* center D)) = 1 :=
       MonoidHom.ext fun _ => MulEquiv.ext fun _ => Subsingleton.elim _ _
     rw [ht]
-    exact SemidirectProduct.mulEquivProd.trans ((dropTrivialLeft _ _).trans MannTwo.D8.marking.symm)
+    exact SemidirectProduct.mulEquivProd.trans ((dropTrivialLeft _ _).trans MannTwo.D4.marking.symm)
 
 end FiniteAutomorphismCycles

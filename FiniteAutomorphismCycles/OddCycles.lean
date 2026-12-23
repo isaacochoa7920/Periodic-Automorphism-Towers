@@ -702,7 +702,7 @@ namespace MannPeriodic
 universe u
 
 noncomputable def dihedralReturn {G : Type u} [Group G] (e : G ≃* DihedralGroup 4) (m : ℕ) : G ≃* AutIter G m :=
-  (e.trans (MannTwo.D8.certified_return m)).trans
+  (e.trans (MannTwo.D4.certified_return m)).trans
     (iterCongr (G := GrpCat.of (DihedralGroup 4)) (H := GrpCat.of G) e.symm m)
 
 theorem two_return_iff_of_cycle_classification

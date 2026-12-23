@@ -1,4 +1,4 @@
-import FiniteAutomorphismCycles.D8
+import FiniteAutomorphismCycles.D4
 import FiniteAutomorphismCycles.ScalarExclusion
 
 /-! Isolate the dihedral factor and compare the central orders in successive phases. -/
@@ -413,15 +413,15 @@ theorem dihedral_actor_order {P : Type*} [Group P] [Finite P] (D K : Subgroup P)
     4 * Nat.card B ≤ maximumOrder 2 (MulAut P) := by
   let A := innerAut D
   have eA : IsElementaryAt 2 A := by
-    rw [show A = (innerAut MannTwo.D8.G).map (MulAut.congr j.symm).toMonoidHom from
+    rw [show A = (innerAut MannTwo.D4.G).map (MulAut.congr j.symm).toMonoidHom from
       (map_innerAut j.symm).symm]
-    exact elementary_map _ MannTwo.D8.inners_elementary
+    exact elementary_map _ MannTwo.D4.inners_elementary
   have cA : Nat.card A = 4 := by
-    have hh := Nat.card_congr ((MulAut.congr j.symm).subgroupMap (innerAut MannTwo.D8.G)).toEquiv
-    change Nat.card (innerAut MannTwo.D8.G) = Nat.card ((innerAut MannTwo.D8.G).map
+    have hh := Nat.card_congr ((MulAut.congr j.symm).subgroupMap (innerAut MannTwo.D4.G)).toEquiv
+    change Nat.card (innerAut MannTwo.D4.G) = Nat.card ((innerAut MannTwo.D4.G).map
       (MulAut.congr j.symm).toMonoidHom) at hh
     rw [map_innerAut] at hh
-    exact hh.symm.trans MannTwo.D8.card_inners
+    exact hh.symm.trans MannTwo.D4.card_inners
   rw [← cA]
   apply CentralProductActors.actor_order D K hc hg A B eA he
   · rintro ⟨a,⟨x,rfl⟩⟩ d hd

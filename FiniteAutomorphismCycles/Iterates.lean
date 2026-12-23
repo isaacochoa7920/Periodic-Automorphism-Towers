@@ -49,13 +49,13 @@ def trivialReturn (G : Type u) [Group G] [Subsingleton G] (n : ℕ) : G ≃* Aut
 
 end MannPeriodic
 
-namespace MannTwo.D8
+namespace MannTwo.D4
 
 noncomputable def certified_return : (n : ℕ) → G ≃* MannPeriodic.AutIter G n
   | 0 => MulEquiv.refl G
   | n+1 => marking.trans (MulAut.congr (certified_return n))
 
-end MannTwo.D8
+end MannTwo.D4
 
 namespace MannPeriodic.Cycle
 open Subgroup MannOdd MannOdd.Transport MannPeriodic.Residual MannPeriodic.TwoFixedLine
@@ -65,7 +65,7 @@ universe u v
 theorem all_dihedral_of_one {ι : Type u} (C : Cycle.{u,v} ι) {i : ι}
     (e : Nonempty (C.Phase i ≃* DihedralGroup 4)) : ∀ j, Nonempty (C.Phase j ≃* DihedralGroup 4) :=
   C.all_of_successor_step (fun j => Nonempty (C.Phase j ≃* DihedralGroup 4)) e fun j ⟨h⟩ =>
-    ⟨(C.mark j).trans ((MulAut.congr h).trans MannTwo.D8.marking.symm)⟩
+    ⟨(C.mark j).trans ((MulAut.congr h).trans MannTwo.D4.marking.symm)⟩
 
 theorem two_rank_caps {ι : Type u} (C : Cycle.{u,0} ι) {i : ι}
     (hi : IsPGroup 2 (C.Phase i)) (hne : Nontrivial (C.Phase i)) (j : ι) : RankCap 2 (C.Phase j) := by

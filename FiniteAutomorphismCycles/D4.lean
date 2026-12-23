@@ -2,7 +2,7 @@ import FiniteAutomorphismCycles.Imports
 
 /-! Explicit marking of the dihedral group of order eight, including its inner subgroup. -/
 
-namespace MannTwo.D8
+namespace MannTwo.D4
 open DihedralGroup
 
 abbrev G := DihedralGroup 4
@@ -75,9 +75,9 @@ private theorem conjugation_table : ∀ a x : G, act (step a) x = a*x*a⁻¹ := 
 @[simp] theorem marking_step (a : G) : marking (step a) = MulAut.conj a :=
   MulEquiv.ext (conjugation_table a)
 
-end MannTwo.D8
+end MannTwo.D4
 
-namespace MannTwo.D8
+namespace MannTwo.D4
 open DihedralGroup Subgroup
 
 def Elementary {X : Type*} [Group X] (E : Subgroup X) : Prop :=
@@ -136,4 +136,4 @@ theorem card_inners : Nat.card Inners = 4 := by
   rw [inners_eq]
   exact (Nat.card_congr (marking.subgroupMap (klein 0)).toEquiv).symm.trans (card_klein 0)
 
-end MannTwo.D8
+end MannTwo.D4
