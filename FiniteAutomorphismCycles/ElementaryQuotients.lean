@@ -10,32 +10,7 @@ variable (j : D →* P) (χ : P →* Q)
 variable (hj : ∀ d : D, j d ∈ Subgroup.center P)
 variable (hχj : ∀ d : D, χ (j d) = 1)
 
-def shear (f : Q →* D) : MulAut P where
-  toFun x := j (f (χ x)) * x
-  invFun x := (j (f (χ x)))⁻¹ * x
-  left_inv x := by
-    have hχ : χ (j (f (χ x)) * x) = χ x := by
-      rw [map_mul, hχj, one_mul]
-    change (j (f (χ (j (f (χ x)) * x))))⁻¹ * (j (f (χ x)) * x) = x
-    rw [hχ]
-    group
-  right_inv x := by
-    have hχ : χ ((j (f (χ x)))⁻¹ * x) = χ x := by
-      rw [map_mul, map_inv, hχj, inv_one, one_mul]
-    change j (f (χ ((j (f (χ x)))⁻¹ * x))) * ((j (f (χ x)))⁻¹ * x) = x
-    rw [hχ]
-    group
-  map_mul' x y := by
-    simp only [map_mul]
-    have hc := Subgroup.mem_center_iff.mp (hj (f (χ y))) x
-    calc
-      (j (f (χ x)) * j (f (χ y))) * (x * y) =
-          j (f (χ x)) * ((j (f (χ y)) * x) * y) := by group
-      _ = j (f (χ x)) * ((x * j (f (χ y))) * y) := by rw [← hc]
-      _ = (j (f (χ x)) * x) * (j (f (χ y)) * y) := by group
-
-@[simp] theorem shear_apply (f : Q →* D) (x : P) :
-    shear j χ hj hχj f x = j (f (χ x)) * x := rfl
+export StableCentralCharacters (shear shear_apply shearHom)
 
 theorem shear_fixes_image (f : Q →* D) (d : D) :
     shear j χ hj hχj f (j d) = j d := by
