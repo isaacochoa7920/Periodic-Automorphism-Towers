@@ -1,0 +1,23 @@
+name = "finiteAutomorphismCycles"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["FiniteAutomorphismCycles", "Solution"]
+
+[leanOptions]
+linter.style.haveILetI = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "FiniteAutomorphismCycles"
+
+[[lean_lib]]
+name = "Challenge"
+allowNonModules = true
+
+[[lean_lib]]
+name = "Solution"
+allowNonModules = true

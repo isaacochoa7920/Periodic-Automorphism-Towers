@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["finite_automorphism_cycles"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
